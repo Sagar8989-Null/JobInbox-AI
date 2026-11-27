@@ -14,6 +14,8 @@ export async function classifyEmail({ subject = "", body = "" }) {
                           `;
 
 
+  console.log(originalEmail)
+
   const messages = [
     {
       role: "system",
@@ -27,6 +29,8 @@ export async function classifyEmail({ subject = "", body = "" }) {
 
   const raw = await generateText(messages);
   const parsed = parseJsonFromModel<ClassificationResponse>(raw);
+
+  console.log(parsed)
 
   const emailType = String(
     parsed.email_type || "OTHER"

@@ -1,11 +1,7 @@
-
-
 export type Message = {
     role: string;
     content: string;
 }[];
-
-
 
 export type EmailType =
     | "JOB_OPPORTUNITY"
