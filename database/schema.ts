@@ -19,6 +19,7 @@ export const emails = sqliteTable("emails", {
     applicationUrl: text("application_url"),
     applicationStatus: text("application_status").notNull().default("NOT_APPLIED"),
     rawBody: text("raw_body"),
+    textAsHtml: text("text_as_html"),
     createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 
 });

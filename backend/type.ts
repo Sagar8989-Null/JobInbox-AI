@@ -6,6 +6,7 @@ export interface ProcessEmailInput {
     sender?: string;
     gmail_message_id?: string | null;
     received_at?: string | null;
+    text_as_html?: string | null;
 }
 
 export interface ProcessEmailError extends Error {
@@ -42,4 +43,5 @@ export interface CreateEmailRecord {
     location?: string | null;
     application_url?: string | null;
     raw_body?: string | null;
+    text_as_html?: string | null;
 }

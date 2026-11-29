@@ -104,6 +104,7 @@ export interface EmailRecord {
     application_status: ApplicationStatus;
 
     rawBody?: string | null;
+    textAsHtml?: string | null;  
     created_at?: string | null;
 }
 

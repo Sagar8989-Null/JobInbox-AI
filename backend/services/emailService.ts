@@ -7,6 +7,7 @@ import type { ProcessEmailInput, ProcessEmailError, EmailType, ApplicationStatus
 export async function processEmail(data: ProcessEmailInput = {}) {
     const subject = String(data.subject ?? "");
     const body = String(data.body ?? "");
+    const text_as_html = data.text_as_html ?? null;
     const sender = String(data.sender ?? "");
 
     const gmail_message_id = data.gmail_message_id ?? null;
@@ -35,7 +36,8 @@ export async function processEmail(data: ProcessEmailInput = {}) {
             received_at,
             ...details,
             email_type: classification.email_type,
-            raw_body: body
+            raw_body: body,
+            text_as_html, 
         };
 
         saved = createEmail(record);

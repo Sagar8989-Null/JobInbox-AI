@@ -19,7 +19,7 @@
         "backend/**/*",
         "ai-engine/**/*",
         "database/**/*"
-    ],
+, "drizzle.config.ts"    ],
     "exclude": [
         "node_modules",
         "dist"

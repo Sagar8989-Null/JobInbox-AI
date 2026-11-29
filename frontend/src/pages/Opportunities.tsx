@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { getEmails, updateEmailStatus, } from "../api";
+import DOMPurify from "dompurify";
 
 import type { ApplicationFilter, ApplicationStatus, EmailType, DetailProps, OpportunityModalProps, StatusSelectProps, TypeBadgeProps, EmailRecord, } from "../type";
 
@@ -159,9 +160,15 @@ function OpportunityModal({ selected, onClose }: OpportunityModalProps) {
             {selected.subject}
           </p>
 
-          <pre className="whitespace-pre-wrap bg-[#f8f9fc] border border-[#edf0f5] rounded-[9px] p-3.25 text-[10px] leading-[1.6] text-[#475467]">
-            {selected.rawBody || "No email body stored."}
-          </pre>
+          <div className="bg-[#f8f9fc] border border-[#edf0f5] rounded-[9px] p-3.25 text-[10px] leading-[1.6] text-[#475467]">
+            <div
+              className=" email-body [&_p]:mb-3 [&_strong]:font-semibold [&_a]:text-blue-600 [&_a]:underline [&_ul]:pl-5 [&_ol]:pl-5 [&_li]:mb-1 "
+              dangerouslySetInnerHTML={{
+                __html: DOMPurify.sanitize(selected.textAsHtml),
+              }}
+            />
+          </div>
+
         </div>
 
       </div>

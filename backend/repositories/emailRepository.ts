@@ -20,6 +20,7 @@ export function createEmail(record: CreateEmailRecord) {
             location: record.location ?? null,
             applicationUrl: record.application_url ?? null,
             rawBody: record.raw_body ?? null,
+            textAsHtml: record.text_as_html ?? null, 
         })
         .onConflictDoNothing()
         .run();

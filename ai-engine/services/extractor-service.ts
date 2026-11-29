@@ -34,10 +34,21 @@ export async function extractPlacementDetails({ subject = "", body = "" }) {
     );
   }
 
-  const result = validatePlacementExtraction(
-    data,
-    originalEmail
-  );
+  // const result = validatePlacementExtraction(
+  //   data,
+  //   originalEmail
+  // );
+
+  const result = {
+    company: data.company?.value ?? null,
+    role: data.role?.value ?? null,
+    package: data.package?.value ?? null,
+    eligibility: data.eligibility?.value ?? null,
+    deadline: data.deadline?.value ?? null,
+    location: data.location?.value ?? null,
+    application_url: data.application_url?.value ?? null,
+    email_type: data.email_type ?? "OTHER",
+  };
 
   return {
     ...result,
