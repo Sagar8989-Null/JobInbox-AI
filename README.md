@@ -1,4 +1,4 @@
-# Placement AI
+# JobInbox AI
 
 **Turn placement emails into a searchable opportunity and application tracker.**
 
