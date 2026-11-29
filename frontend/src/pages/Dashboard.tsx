@@ -97,10 +97,7 @@ export default function Dashboard() {
           </p>
         </div>
 
-        <button
-          onClick={loadEmails}
-          className="border border-[#d8dee9] bg-white rounded-lg px-3.25 py-2.25 text-[#344054] text-xs hover:bg-gray-50"
-        >
+        <button onClick={loadEmails} className="border border-[#d8dee9] bg-white rounded-lg px-3.25 py-2.25 text-[#344054] text-xs hover:bg-gray-50">
           ↻ Refresh
         </button>
       </header>

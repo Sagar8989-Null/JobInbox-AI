@@ -1,7 +1,6 @@
 import type { ApplicationStatus, EmailsResponse, UpdateStatusResponse, } from "./type";
 
-const API_URL =
-  (import.meta as ImportMeta & { env: { VITE_API_URL?: string } }).env
+const API_URL = (import.meta as ImportMeta & { env: { VITE_API_URL?: string } }).env
     .VITE_API_URL || "http://localhost:3000";
 
 export const getEmails = async (): Promise<EmailsResponse> => {

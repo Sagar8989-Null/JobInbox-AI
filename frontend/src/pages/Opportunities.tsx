@@ -160,7 +160,7 @@ function OpportunityModal({ selected, onClose }: OpportunityModalProps) {
           </p>
 
           <pre className="whitespace-pre-wrap bg-[#f8f9fc] border border-[#edf0f5] rounded-[9px] p-3.25 text-[10px] leading-[1.6] text-[#475467]">
-            {selected.raw_body || "No email body stored."}
+            {selected.rawBody || "No email body stored."}
           </pre>
         </div>
 
