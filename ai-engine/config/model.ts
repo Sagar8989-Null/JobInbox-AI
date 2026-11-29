@@ -4,7 +4,7 @@ import { Message } from "../type.js";
 
 const OLLAMA_URL = process.env.OLLAMA_URL || "http://localhost:11434/api/chat";
 
-const MODEL_ID = process.env.MODEL_ID || "qwen2.5:1.5b ";
+const MODEL_ID = (process.env.MODEL_ID || "qwen2.5:1.5b").trim();
 
 export async function generateText(messages: Message) {
   const response = await fetch(OLLAMA_URL, {

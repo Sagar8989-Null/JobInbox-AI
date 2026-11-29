@@ -8,7 +8,7 @@ const __dirname = path.dirname(
 );
 
 const sqlite = new Database(
-  path.join(__dirname, "placements.db")
+  process.env.DATABASE_PATH || path.join(__dirname, "placements.db")
 );
 
 sqlite.pragma("journal_mode = WAL");
